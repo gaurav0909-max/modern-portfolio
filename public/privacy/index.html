@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy – Bookmark Rescue for X</title>
+<meta name="description" content="Privacy policy for Bookmark Rescue for X: your library stays on your device. No account, no servers, no tracking.">
+<style>
+  :root { color-scheme: light dark; --bg:#fafafa; --fg:#18181b; --muted:#52525b; --border:#e4e4e7; --accent:#4f46e5; --box:#eef2ff; --code:#f4f4f5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#09090b; --fg:#f4f4f5; --muted:#a1a1aa; --border:#27272a; --accent:#a5b4fc; --box:#1e1b4b; --code:#18181b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:42rem; margin:0 auto; padding:2.5rem 1.5rem 4rem; }
+  h1 { font-size:1.75rem; line-height:1.2; margin:0 0 .25rem; }
+  h2 { font-size:1.25rem; margin:2.25rem 0 .5rem; }
+  p, li { color:var(--muted); font-size:.95rem; }
+  strong { color:var(--fg); }
+  ul { padding-left:1.25rem; } li { margin:.35rem 0; }
+  a { color:var(--accent); text-underline-offset:2px; }
+  code { background:var(--code); padding:.1rem .3rem; border-radius:.25rem; font-size:.85em; }
+  .meta { font-size:.85rem; color:var(--muted); margin:0 0 1.5rem; }
+  .box { background:var(--box); border:1px solid var(--border); border-radius:.75rem; padding:1rem 1.1rem; color:var(--fg); font-size:.95rem; }
+  footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--border); font-size:.85rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <!-- Public copy of the in-extension page (src/tabs/privacy.tsx). Keep the two in sync. -->
+  <h1>Privacy policy</h1>
+  <p class="meta">Bookmark Rescue for X · Last updated 9 December 2026</p>
+
+  <div class="box"><strong>Your library stays on your device. No account, no servers, no tracking.</strong>
+    The developer never receives your posts, tags or settings. Not affiliated with X Corp.</div>
+
+  <h2>What the extension does</h2>
+  <p>Bookmark Rescue for X saves the posts from your own X (Twitter) History page — your Bookmarks and Likes — into a library in your browser, so you can search, tag, organise and export them. It reads the page only after you click <em>Sync</em>, and only by scrolling the History page the way you would. It never likes, replies, posts, follows or sends anything on X.</p>
+
+  <h2>What is stored, and where</h2>
+  <p>When you sync, the extension saves, for each post:</p>
+  <ul>
+    <li>the post text, the author’s display name and @handle, and the post date and link;</li>
+    <li>the web addresses of the avatar, images, video thumbnail and link preview shown with the post, and any links in it (with a link preview’s title).</li>
+  </ul>
+  <p>It also stores what you create: tags, tag rules, collections, and settings such as theme and last-sync time.</p>
+  <p>All of this lives in your browser profile (IndexedDB and <code>chrome.storage.local</code>) on your device. It is not sent to any server of ours, and it does not sync between devices. Removing the extension deletes it.</p>
+
+  <h2>What we do not do</h2>
+  <ul>
+    <li>No account, no sign-in, and no servers operated by the developer.</li>
+    <li>No analytics, telemetry, crash reporting, ads or tracking.</li>
+    <li>No remote code: everything the extension runs is in its package.</li>
+    <li>We never sell, share or transfer your data.</li>
+    <li>We do not read your X account details, messages, cookies or passwords.</li>
+  </ul>
+
+  <h2>Network requests you should know about</h2>
+  <p>Your <strong>library stays on your device</strong>, but your browser does contact X in two ways:</p>
+  <ul>
+    <li><strong>Images load from X’s servers.</strong> The library shows avatars and thumbnails by loading them directly from X’s image servers (pbs.twimg.com). X can see those requests (for example, your IP address), the same as when you view those posts on X.</li>
+    <li>Links such as “Open on X” take you to x.com. The extension itself makes no other network requests. Fonts are bundled, not downloaded.</li>
+  </ul>
+
+  <h2>Permissions and why they are needed</h2>
+  <ul>
+    <li><strong>Access to https://x.com/*</strong> — to read the posts on your History page when you click Sync, and to see whether the current tab is that page.</li>
+    <li><strong>storage</strong> — to keep settings, tag rules and sync progress.</li>
+    <li><strong>unlimitedStorage</strong> — so a large library of saved posts is not capped or evicted by the browser.</li>
+  </ul>
+
+  <h2>Your control</h2>
+  <p>You can export your library at any time (CSV, JSON or Markdown), make a full backup and restore it, delete individual tags and collections, or remove everything by uninstalling the extension or clearing its site data.</p>
+
+  <h2>Children</h2>
+  <p>The extension is not directed at children under 13.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, the “Last updated” date above changes with it. The current version is always at <a href="https://gaurav-patel.onrender.com/privacy">https://gaurav-patel.onrender.com/privacy</a>.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or requests: <a href="mailto:gp627853@gmail.com">gp627853@gmail.com</a></p>
+  <p>Not affiliated with X Corp. “X” is a trademark of X Corp.; it is used here only to describe what the extension works with.</p>
+
+  <footer>Bookmark Rescue for X · <a href="https://gaurav-patel.onrender.com/">Gaurav Patel</a></footer>
+</main>
+</body>
+</html>
