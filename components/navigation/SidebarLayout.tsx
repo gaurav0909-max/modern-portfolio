@@ -72,10 +72,6 @@ export default function SidebarLayout({ children }: { children: React.ReactNode 
             <p className="pt-2 text-base text-text-secondary max-w-sm leading-relaxed">
               Building scalable, high-performance web products that feel crafted.
             </p>
-
-            <p className="pt-2 text-base text-text-secondary max-w-sm leading-relaxed">
-              I enjoy building fast, scalable web products and solving complex engineering problems.
-            </p>
           </div>
 
           <nav className="space-y-1" aria-label="On-page navigation">

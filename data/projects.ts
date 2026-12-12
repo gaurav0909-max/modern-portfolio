@@ -15,9 +15,9 @@ export const projects: Project[] = [
     storeUrl:
       'https://chromewebstore.google.com/detail/bookmark-rescue-for-x/gacolkjdmaljmnjihkfigbgmembnpmoj',
     badge: {
-      href: 'https://www.producthunt.com/products/bookmark-rescue-for-x/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-bookmark-rescue-for-x',
+      href: 'https://www.producthunt.com/products/bookmark-rescue-for-x?launch=bookmark-rescue-for-x&utm_source=badge-featured&utm_medium=badge',
       image:
-        'https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1417669&theme=light',
+        'https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1357214&theme=light',
       alt: 'Bookmark Rescue for X on Product Hunt',
       width: 250,
       height: 54,
@@ -81,7 +81,8 @@ export const projects: Project[] = [
     title: 'Wood Arts Universe',
     tagline: 'E-Commerce Platform',
     description:
-      'A marketplace for multiple vendors, built with React, TypeScript and Node.js on AWS.',
+      'A luxury gifting marketplace where independent sellers offer personalised products and corporate gifts. Built with React, TypeScript and Node.js, running as AWS ECS microservices with S3, DynamoDB and SQS.',
+    showFullDescription: true,
     image: '/projects/market-place-wood-arts-universe.webp',
     tech: ['React', 'TypeScript', 'Node.js', 'AWS ECS/ECR', 'S3', 'DynamoDB', 'SQS'],
     links: {

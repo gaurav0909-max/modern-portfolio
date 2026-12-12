@@ -41,6 +41,7 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project, hero = false }: ProjectCardProps) {
+  const pinToBottom = !project.metrics && !project.type;
 
   return (
     <motion.div
@@ -51,8 +52,8 @@ export default function ProjectCard({ project, hero = false }: ProjectCardProps)
       className="group relative h-full"
     >
       <div
-        className="relative h-full overflow-hidden rounded-xl border border-border bg-white p-7 shadow-card transition-all duration-500
-          group-hover:border-border-accent group-hover:bg-background-elevated group-hover:shadow-card-hover group-hover:-translate-y-0.5"
+        className={`relative h-full overflow-hidden rounded-xl border border-border bg-white p-7 shadow-card transition-all duration-500
+          group-hover:border-border-accent group-hover:bg-background-elevated group-hover:shadow-card-hover group-hover:-translate-y-0.5 ${pinToBottom ? 'flex flex-col' : ''}`}
       >
         {/* Subtle primary overlay on hover */}
         <div
@@ -78,7 +79,7 @@ export default function ProjectCard({ project, hero = false }: ProjectCardProps)
         </div>
 
         {/* Content */}
-        <div className="relative flex flex-col">
+        <div className={`relative flex flex-col ${pinToBottom ? 'flex-1' : ''}`}>
           {/* Tagline - Fixed height */}
           <div className={`mb-4 flex items-center gap-3 text-xs uppercase text-text-tertiary min-h-4 ${hero ? '' : 'sm:min-h-8'} ${project.type ? 'tracking-[0.1em] sm:tracking-[0.2em]' : 'tracking-[0.2em]'}`}>
             <span className="h-[1px] w-8 shrink-0 bg-primary/40" />
@@ -105,8 +106,8 @@ export default function ProjectCard({ project, hero = false }: ProjectCardProps)
           </div>
 
           {/* Metrics - Fixed height */}
-          {(project.metrics || !project.type) && (
-            <div className={`mb-5 min-h-20 ${project.metrics ? '' : 'hidden sm:block'}`}>
+          {project.metrics && (
+            <div className="mb-5 min-h-20">
               <div className="grid gap-2 text-sm sm:grid-cols-2 h-full">
                 {project.metrics?.users && (
                   <div className="rounded-xl border border-border border-l-2 border-l-primary/30 bg-background-elevated px-4 py-2 flex flex-col justify-center">
@@ -133,7 +134,7 @@ export default function ProjectCard({ project, hero = false }: ProjectCardProps)
           )}
 
           {/* Tech stack - Fixed height with scroll */}
-          <div className="mb-6">
+          <div className={`mb-6 ${pinToBottom ? 'mt-auto' : ''}`}>
             <div className="flex flex-wrap gap-2">
               {project.tech.map((tech) => (
                 <Badge key={tech} variant="secondary" className="text-xs font-medium">
