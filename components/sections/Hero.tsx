@@ -10,7 +10,7 @@ import { TextReveal } from '@/components/animations/TextReveal';
 
 const roles = [
   'Software Developer',
-  'MERN Stack Developer',
+  'Full Stack Engineer',
   'React Specialist',
   'Full-Stack Engineer',
 ];

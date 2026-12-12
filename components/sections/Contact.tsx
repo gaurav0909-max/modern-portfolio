@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { FiMail, FiGithub, FiLinkedin, FiMapPin, FiClock, FiSend, FiCheck, FiCopy } from 'react-icons/fi';
+import { FaXTwitter } from 'react-icons/fa6';
 import { Button } from '@/components/ui/Button';
 import { RevealCard } from '@/components/ui/RevealCard';
 
@@ -50,7 +51,7 @@ const contactMethods = [
   {
     icon: FiMapPin,
     label: 'Location',
-    value: 'Mumbai, India',
+    value: 'Mehsana, Gujarat, India',
     action: 'View map',
     copyable: false,
     color: 'text-secondary',
@@ -89,6 +90,14 @@ const socialLinks = [
     href: 'mailto:gp627853@gmail.com',
     color: 'from-primary to-primary-dark',
     hoverColor: 'group-hover:from-primary-light group-hover:to-primary',
+  },
+  {
+    icon: FaXTwitter,
+    label: 'X',
+    username: '@GauravPatel__01',
+    href: 'https://x.com/GauravPatel__01',
+    color: 'from-slate-grey-800 to-slate-grey-950',
+    hoverColor: 'group-hover:from-slate-grey-700 group-hover:to-slate-grey-900',
   },
 ];
 
@@ -239,17 +248,14 @@ export default function Contact() {
                       <div className="w-3 h-3 rounded-full bg-green-500"></div>
                       <div className="absolute inset-0 w-3 h-3 rounded-full bg-green-500 animate-ping opacity-75"></div>
                     </div>
-                    <h4 className="text-lg font-semibold text-text-primary">Currently Available</h4>
+                    <h4 className="text-lg font-semibold text-text-primary">Open to new opportunities.</h4>
                   </div>
                   <p className="text-text-secondary leading-relaxed">
-                    Open to remote or Mumbai-based full-time roles as a{' '}
-                    <span className="text-primary font-semibold">Frontend Developer</span>,{' '}
-                    <span className="text-secondary font-semibold">Backend Developer</span>, or{' '}
-                    <span className="text-primary font-semibold">MERN Stack Developer</span>
+                    Remote full-time roles.
                   </p>
                   <div className="mt-4 pt-4 border-t border-border">
                     <p className="text-sm text-text-tertiary">
-                      <span className="font-semibold text-green-500">Immediate Joiner</span> •   {visitorTime && <>Your good time: {visitorTime}</>}
+                      {visitorTime && <>Your good time: {visitorTime}</>}
                     </p>
                   </div>
                 </div>

@@ -14,9 +14,12 @@ interface AnimatedStatProps {
   className?: string;
 }
 
+const formatStat = (n: number) =>
+  n >= 1000 ? `${Math.round(n / 1000)}K` : `${Math.round(n)}`;
+
 /**
  * Animated stat counter component
- * Counts up from 0 to target value when in view
+ * Renders the final value, then counts up to it when in view
  * Inspired by Groww's design patterns
  */
 export function AnimatedStat({
@@ -31,33 +34,30 @@ export function AnimatedStat({
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (inView && numberRef.current && !prefersReducedMotion) {
-      gsap.to(numberRef.current, {
-        textContent: value,
-        duration,
-        ease: 'power2.out',
-        snap: { textContent: 1 },
-        onUpdate: function () {
-          if (numberRef.current) {
-            const currentValue = Math.round(
-              parseFloat(numberRef.current.textContent || '0')
-            );
-            numberRef.current.textContent =
-              prefix + currentValue.toLocaleString() + suffix;
-          }
-        },
-      });
-    } else if (inView && numberRef.current && prefersReducedMotion) {
-      // Skip animation, show final value
-      numberRef.current.textContent = prefix + value.toLocaleString() + suffix;
-    }
+    const element = numberRef.current;
+    if (!inView || !element || prefersReducedMotion) return;
+
+    const render = (n: number) => {
+      element.textContent = `${prefix}${formatStat(n)}${suffix}`;
+    };
+    const counter = { current: 0 };
+    render(0);
+    const tween = gsap.to(counter, {
+      current: value,
+      duration,
+      ease: 'power2.out',
+      onUpdate: () => render(counter.current),
+    });
+
+    return () => {
+      tween.kill();
+      render(value);
+    };
   }, [inView, value, suffix, prefix, duration, prefersReducedMotion]);
 
   return (
     <div ref={inViewRef} className={cn('text-4xl font-bold text-primary', className)}>
-      <span ref={numberRef}>
-        {prefix}0{suffix}
-      </span>
+      <span ref={numberRef}>{`${prefix}${formatStat(value)}${suffix}`}</span>
     </div>
   );
 }

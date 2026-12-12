@@ -8,7 +8,7 @@ import { useReducedMotion } from '@/hooks/animations/useReducedMotion';
 
 const roles = [
   'Software Developer',
-  'MERN Stack Developer',
+  'Full Stack Engineer',
   'React Specialist',
   'Full-Stack Engineer',
 ];

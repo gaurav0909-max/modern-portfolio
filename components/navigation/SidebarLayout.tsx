@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { FaXTwitter } from 'react-icons/fa6';
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 
 const NAV_ITEMS = [
@@ -16,6 +17,7 @@ const SOCIAL_LINKS = [
   { icon: FiGithub, href: 'https://github.com/gaurav0909-max', label: 'GitHub' },
   { icon: FiLinkedin, href: 'https://linkedin.com/in/gaurav-patel-webdev', label: 'LinkedIn' },
   { icon: FiMail, href: 'mailto:gp627853@gmail.com', label: 'Email' },
+  { icon: FaXTwitter, href: 'https://x.com/GauravPatel__01', label: 'X' },
 ];
 
 export default function SidebarLayout({ children }: { children: React.ReactNode }) {
@@ -63,6 +65,9 @@ export default function SidebarLayout({ children }: { children: React.ReactNode 
             </h1>
             <p className="text-xl font-semibold text-primary">
               Full Stack Engineer
+            </p>
+            <p className="text-sm text-text-tertiary max-w-sm leading-relaxed">
+              Now building tools for X creators. Latest: Bookmark Rescue.
             </p>
             <p className="pt-2 text-base text-text-secondary max-w-sm leading-relaxed">
               Building scalable, high-performance web products that feel crafted.

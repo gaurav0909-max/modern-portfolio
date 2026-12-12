@@ -23,6 +23,16 @@ export interface Project {
     live?: string;
   };
   featured?: boolean;
+  type?: string;
+  storeUrl?: string;
+  showFullDescription?: boolean;
+  badge?: {
+    href: string;
+    image: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 }
 
 interface ProjectCardProps {
@@ -70,48 +80,57 @@ export default function ProjectCard({ project, hero = false }: ProjectCardProps)
         {/* Content */}
         <div className="relative flex flex-col">
           {/* Tagline - Fixed height */}
-          <div className="mb-4 flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-text-tertiary h-4">
-            <span className="h-[1px] w-8 bg-primary/40" />
-            <span className="truncate">{project.tagline}</span>
+          <div className={`mb-4 flex items-center gap-3 text-xs uppercase text-text-tertiary min-h-4 ${hero ? '' : 'sm:min-h-8'} ${project.type ? 'tracking-[0.1em] sm:tracking-[0.2em]' : 'tracking-[0.2em]'}`}>
+            <span className="h-[1px] w-8 shrink-0 bg-primary/40" />
+            <span>{project.tagline}</span>
           </div>
 
           {/* Title and Description - Fixed height */}
           <div className="mb-5 space-y-3">
-            <h3 className="text-2xl font-semibold text-text-primary line-clamp-1">
-              {project.title}
-            </h3>
-            <p className="text-sm text-text-secondary leading-relaxed line-clamp-3 h-[4.5rem]">
+            {project.type ? (
+              <div className="flex flex-wrap items-center gap-3">
+                <h3 className="text-2xl font-semibold text-text-primary">{project.title}</h3>
+                <Badge variant="primary" className="text-xs">
+                  {project.type}
+                </Badge>
+              </div>
+            ) : (
+              <h3 className="text-2xl font-semibold text-text-primary line-clamp-2 sm:line-clamp-1">
+                {project.title}
+              </h3>
+            )}
+            <p className={`text-sm text-text-secondary leading-relaxed ${project.showFullDescription ? '' : 'line-clamp-3 h-[4.5rem]'}`}>
               {project.description}
             </p>
           </div>
 
           {/* Metrics - Fixed height */}
-          <div className="mb-5 min-h-20">
-            {project.metrics && (
+          {(project.metrics || !project.type) && (
+            <div className={`mb-5 min-h-20 ${project.metrics ? '' : 'hidden sm:block'}`}>
               <div className="grid gap-2 text-sm sm:grid-cols-2 h-full">
-                {project.metrics.users && (
+                {project.metrics?.users && (
                   <div className="rounded-xl border border-border border-l-2 border-l-primary/30 bg-background-elevated px-4 py-2 flex flex-col justify-center">
                     <p className="text-xs text-text-tertiary">Users</p>
-                    <p className="text-base font-semibold text-primary truncate">{project.metrics.users}</p>
+                    <p className="text-base font-semibold text-primary">{project.metrics.users}</p>
                   </div>
                 )}
-                {project.metrics.performance && (
+                {project.metrics?.performance && (
                   <div className="rounded-xl border border-border border-l-2 border-l-primary/30 bg-background-elevated px-4 py-2 flex flex-col justify-center">
                     <p className="text-xs text-text-tertiary">Performance</p>
-                    <p className="text-base font-semibold text-secondary truncate">
+                    <p className="text-base font-semibold text-secondary">
                       {project.metrics.performance}
                     </p>
                   </div>
                 )}
-                {project.metrics.uptime && (
+                {project.metrics?.uptime && (
                   <div className="rounded-xl border border-border border-l-2 border-l-primary/30 bg-background-elevated px-4 py-2 flex flex-col justify-center">
                     <p className="text-xs text-text-tertiary">Uptime</p>
-                    <p className="text-base font-semibold text-accent truncate">{project.metrics.uptime}</p>
+                    <p className="text-base font-semibold text-accent">{project.metrics.uptime}</p>
                   </div>
                 )}
               </div>
-            )}
-          </div>
+            </div>
+          )}
 
           {/* Tech stack - Fixed height with scroll */}
           <div className="mb-6">
@@ -126,6 +145,20 @@ export default function ProjectCard({ project, hero = false }: ProjectCardProps)
 
           {/* Links - Fixed at bottom */}
           <div className="mt-auto flex flex-wrap gap-3">
+            {project.storeUrl && (
+              <motion.a
+                href={project.storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Add ${project.title} to Chrome`}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="flex items-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-medium text-white shadow-md shadow-primary/30 transition-colors duration-200 hover:bg-primary-dark"
+              >
+                <FiExternalLink className="w-4 h-4" />
+                <span className="text-sm">Add to Chrome</span>
+              </motion.a>
+            )}
             {project.links.github && (
               <motion.a
                 href={project.links.github}
@@ -155,6 +188,24 @@ export default function ProjectCard({ project, hero = false }: ProjectCardProps)
               </motion.a>
             )}
           </div>
+
+          {project.badge && (
+            <a
+              href={project.badge.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 block w-fit max-w-full"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={project.badge.image}
+                alt={project.badge.alt}
+                width={project.badge.width}
+                height={project.badge.height}
+                className="h-auto max-w-full"
+              />
+            </a>
+          )}
         </div>
       </div>
     </motion.div>
