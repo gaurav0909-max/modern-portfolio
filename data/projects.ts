@@ -9,7 +9,8 @@ export const projects: Project[] = [
     description:
       'Chrome extension to save, search and organise your X bookmarks and likes in a private library on your device. Full-text search, tags, collections and export to CSV, JSON or Markdown. No account, no servers, no tracking.',
     showFullDescription: true,
-    image: '/projects/bookmark-rescue-for-x.png',    tech: ['React', 'Chrome Extension', 'Local Storage'],
+    image: '/projects/bookmark-rescue-for-x.webp',
+    tech:['React', 'Chrome Extension', 'Local Storage'],
     links: {},
     storeUrl:
       'https://chromewebstore.google.com/detail/bookmark-rescue-for-x/gacolkjdmaljmnjihkfigbgmembnpmoj',
@@ -29,8 +30,7 @@ export const projects: Project[] = [
     tagline: 'Secure Cloud File Management',
     description:
       'A secure cloud-based file management platform with drag-and-drop uploads, real-time previews, and shareable links. Built with modern web technologies for optimal performance and reliability.',
-    image:
-      'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1600&q=80',
+    image: '/projects/storage-hub.webp',
     tech: ['React.js', 'Next.js', 'Vercel', 'Tailwind CSS'],
     metrics: {
       performance: '1.7s',
@@ -44,11 +44,11 @@ export const projects: Project[] = [
   },
   {
     id: 'github-repo-finder',
-    title: 'GitHub Resource Finder',
+    title: 'RepoVision',
     tagline: 'Developer Discovery Platform',
     description:
       'A developer discovery platform to search GitHub repositories with interactive dashboards. Utilizes GitHub API for real-time data fetching and Next.js for optimal performance with fast page loads.',
-    image: '/projects/github-resource-finder.png',
+    image: '/projects/github-resource-finder.webp',
     tech: ['Next.js', 'GitHub API', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     metrics: {
       performance: '1.0s loads',
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     tagline: 'Healthcare Management Platform',
     description:
       'A comprehensive healthcare management platform connecting patients with healthcare providers. Features appointment scheduling, patient records, and real-time communication for seamless healthcare delivery.',
-    image: '/projects/care-connect.png',
+    image: '/projects/care-connect.webp',
     tech: ['React.js', 'Next.js', 'Vercel', 'Tailwind CSS'],
     metrics: {
       performance: 'Live',
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     tagline: 'E-Commerce Platform',
     description:
       'A marketplace for multiple vendors, built with React, TypeScript and Node.js on AWS.',
-    image: '/projects/market-place-wood-arts-universe.png',
+    image: '/projects/market-place-wood-arts-universe.webp',
     tech: ['React', 'TypeScript', 'Node.js', 'AWS ECS/ECR', 'S3', 'DynamoDB', 'SQS'],
     links: {
       live: 'https://woodartsuniverse.com',
