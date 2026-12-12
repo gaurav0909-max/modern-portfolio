@@ -2,6 +2,29 @@ import { Project } from '@/components/ui/ProjectCard';
 
 export const projects: Project[] = [
   {
+    id: 'bookmark-rescue',
+    title: 'Bookmark Rescue for X',
+    tagline: 'Chrome Extension for X',
+    type: 'Chrome Extension',
+    description:
+      'Chrome extension to save, search and organise your X bookmarks and likes in a private library on your device. Full-text search, tags, collections and export to CSV, JSON or Markdown. No account, no servers, no tracking.',
+    showFullDescription: true,
+    image: '/projects/bookmark-rescue.png',
+    tech: ['React', 'Chrome Extension', 'Local Storage'],
+    links: {},
+    storeUrl:
+      'https://chromewebstore.google.com/detail/bookmark-rescue-for-x/gacolkjdmaljmnjihkfigbgmembnpmoj',
+    badge: {
+      href: 'https://www.producthunt.com/products/bookmark-rescue-for-x/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-bookmark-rescue-for-x',
+      image:
+        'https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1417669&theme=light',
+      alt: 'Bookmark Rescue for X on Product Hunt',
+      width: 250,
+      height: 54,
+    },
+    featured: true,
+  },
+  {
     id: 'storage-hub',
     title: 'Storage Hub',
     tagline: 'Secure Cloud File Management',
@@ -11,8 +34,8 @@ export const projects: Project[] = [
       'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1600&q=80',
     tech: ['React.js', 'Next.js', 'Vercel', 'Tailwind CSS'],
     metrics: {
-      performance: '1.7s response time',
-      uptime: 'Active deployment',
+      performance: '1.7s',
+      uptime: 'Live',
     },
     links: {
       github: 'https://github.com/gaurav0909-max/storage-hub',
@@ -30,8 +53,8 @@ export const projects: Project[] = [
       'https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=1600&q=80',
     tech: ['Next.js', 'GitHub API', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     metrics: {
-      performance: '1.0s page loads',
-      users: 'Real-time GitHub data',
+      performance: '1.0s loads',
+      users: 'Real-time',
     },
     links: {
       github: 'https://github.com/gaurav0909-max/github-repo-finder',
@@ -49,12 +72,22 @@ export const projects: Project[] = [
       'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1600&q=80',
     tech: ['React.js', 'Next.js', 'Vercel', 'Tailwind CSS'],
     metrics: {
-      performance: 'Active deployment',
+      performance: 'Live',
     },
     links: {
       github: 'https://github.com/gaurav0909-max/care-connect',
       live: 'https://care-connect-ashen.vercel.app',
     },
+  },
+  {
+    id: 'multi-vendor-marketplace',
+    title: 'Multi-Vendor Marketplace',
+    tagline: 'E-Commerce Platform',
+    description:
+      'A marketplace for multiple vendors, built with React, TypeScript and Node.js on AWS.',
+    image: '/projects/marketplace.png',
+    tech: ['React', 'TypeScript', 'Node.js', 'AWS ECS/ECR', 'S3', 'DynamoDB', 'SQS'],
+    links: {},
   },
   // {
   //   id: 'comfy-space',

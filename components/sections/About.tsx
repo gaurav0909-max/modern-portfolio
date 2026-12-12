@@ -57,10 +57,10 @@ const stats = [
 ]
 
 const quickHighlights = [
-  { label: 'Current Role', value: 'Software Developer II · Nova' },
+  { label: 'Current Role', value: 'Full Stack Developer · Briotechno' },
   { label: 'Stack', value: 'Next.js · Node.js · PostgreSQL' },
-  { label: 'Location', value: 'Mumbai, India' },
-  { label: 'Focus', value: 'MERN · Platform Engineering' },
+  { label: 'Location', value: 'Mehsana, Gujarat, India' },
+  { label: 'Focus', value: 'Full Stack · AWS' },
 ]
 
 const focusAreas = [
@@ -117,11 +117,11 @@ export default function About() {
               }} />
               <div className="relative z-10 space-y-6">
                 <p className="text-lg text-text-secondary leading-relaxed">
-                  I'm a <span className="text-text-primary font-semibold">Full Stack Engineer</span> crafting scalable experiences across the
-                  <span className="text-secondary font-semibold"> MERN stack</span>. At Nova, I steer end-to-end delivery from discovery workshops to instrumented releases, while collaborating with product, design, and ops.
+                  I'm a <span className="text-text-primary font-semibold">Full Stack Engineer</span> with 3+ years building scalable web products with
+                  <span className="text-secondary font-semibold"> React, Next.js, Node.js and NestJS</span>. I'm currently at Briotechno, building web and mobile products for clients from first idea to release.
                 </p>
                 <p className="text-lg text-text-secondary leading-relaxed">
-                  Recent work spans <span className="text-primary font-semibold">real-time collaboration tooling</span>, data-heavy analytics, and platform modernisation. I obsess over performance budgets, DX, and measurable impact.
+                  Recent work spans <span className="text-primary font-semibold">AI document automation</span> (OpenAI, LangGraph), AWS microservices (ECS, S3, DynamoDB, SQS), and e-commerce and mobile products. I obsess over performance budgets, DX, and measurable impact.
                 </p>
                 <div className="grid gap-3 sm:gap-4 sm:grid-cols-2">
                   {quickHighlights.map((item) => (

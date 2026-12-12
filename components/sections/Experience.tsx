@@ -15,16 +15,34 @@ const staggerContainer = {
 
 const experiences = [
   {
-    company: 'Nova (Startup)',
-    role: 'Software Developer II',
-    period: 'Sep 2025 - Present',
-    location: 'Mumbai, India',
+    company: 'Briotechno',
+    role: 'Full Stack Developer',
+    period: 'Dec 2026 - Present',
+    location: 'Remote',
     description:
-      'Leading frontend and platform initiatives for collaborative analytics products with React, Nest.js, and PostgreSQL.',
-    highlights: ['25% faster feature rollouts', '10K+ active users', 'Design system adoption'],
+      'Building web and mobile products for clients with React, Next.js and Node.js.',
+    highlights: [],
   },
   {
-    company: 'Spaceo Technologies Pvt. Ltd.',
+    company: 'HJP Media',
+    role: 'Full Stack Engineer',
+    period: 'Jul 2026 - Oct 2026',
+    location: 'Remote',
+    description:
+      'Built three products across web and mobile: a luxury gifting e-commerce platform, an insurance app and a wellness app, with React, TypeScript and Node.js on AWS.',
+    highlights: ['AWS ECS microservices', 'S3, DynamoDB, SQS', '3 products shipped'],
+  },
+  {
+    company: 'Nova',
+    role: 'Full Stack Developer',
+    period: 'Sep 2025 - Feb 2026',
+    location: 'Mumbai, India',
+    description:
+      'Built AI document automation with OpenAI and LangGraph, plus platform features with React, NestJS and PostgreSQL.',
+    highlights: ['25 hrs/week saved', '10K+ active users', '40% faster deploys'],
+  },
+  {
+    company: 'Space-O Technologies',
     role: 'Full Stack Developer',
     type: 'Contract',
     period: 'May 2025 - Aug 2025',
@@ -34,7 +52,7 @@ const experiences = [
     highlights: ['99% uptime', '20% performance boost', '18% lower bounce rate'],
   },
   {
-    company: 'IT Path Solutions Pvt. Ltd.',
+    company: 'IT Path Solutions',
     role: 'Associate Technology Architect',
     period: 'Aug 2023 - Apr 2025',
     location: 'Ahmedabad, India',
@@ -62,7 +80,7 @@ export default function Experience() {
           <motion.div variants={fadeInUp} className="space-y-3">
             <p className="text-xs uppercase tracking-widest text-text-tertiary">Experience</p>
             <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-text-primary">Work History</h2>
-            <p className="text-base text-text-secondary leading-relaxed">Three years of building things that (mostly) didn't break.</p>
+            <p className="text-base text-text-secondary leading-relaxed">3+ years of building things that (mostly) didn't break.</p>
           </motion.div>
 
           {/* Timeline */}
@@ -71,7 +89,7 @@ export default function Experience() {
             <div className="space-y-8">
               {experiences.map((exp) => (
                 <RevealCard
-                  key={exp.role}
+                  key={exp.company}
                   className="p-6 sm:p-7 md:p-8 border border-border bg-background-card shadow-card"
                 >
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
@@ -91,17 +109,19 @@ export default function Experience() {
                       <p>{exp.location}</p>
                     </div>
                   </div>
-                  <p className="text-text-secondary mb-5 leading-relaxed">{exp.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {exp.highlights.map((highlight) => (
-                      <span
-                        key={highlight}
-                        className="px-3 py-1 rounded-full border border-border text-xs font-medium text-text-tertiary bg-background-elevated"
-                      >
-                        {highlight}
-                      </span>
-                    ))}
-                  </div>
+                  <p className={`text-text-secondary leading-relaxed ${exp.highlights.length ? 'mb-5' : ''}`}>{exp.description}</p>
+                  {exp.highlights.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {exp.highlights.map((highlight) => (
+                        <span
+                          key={highlight}
+                          className="px-3 py-1 rounded-full border border-border text-xs font-medium text-text-tertiary bg-background-elevated"
+                        >
+                          {highlight}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </RevealCard>
               ))}
             </div>
