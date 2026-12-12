@@ -34,7 +34,7 @@ const experiences = [
   },
   {
     company: 'Nova',
-    role: 'Full Stack Developer',
+    role: 'Product Engineer II',
     period: 'Sep 2025 - Feb 2026',
     location: 'Mumbai, India',
     description:
